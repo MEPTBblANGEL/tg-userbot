@@ -1,0 +1,11 @@
+app = "tg-userbot-oc"
+
+[build]
+
+[env]
+  API_ID = ""
+  API_HASH = ""
+
+[mounts]
+  source = "tg_data"
+  destination = "/app"
