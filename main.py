@@ -20,7 +20,12 @@ async def main():
     animation.register(client)
     coin.register(client)
 
-    await client.start()
+    try:
+        await client.start()
+    except EOFError:
+        logging.warning("Нет сессии. Ожидание...")
+        return
+
     logging.info("Userbot запущен!")
 
     me = await client.get_me()
