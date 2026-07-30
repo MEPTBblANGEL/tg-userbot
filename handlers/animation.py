@@ -43,7 +43,7 @@ async def _animate(msg, text: str):
     first_char = text[0]
     await msg.edit(first_char + CURSOR)
 
-    delay = 0.08
+    delay = 0.1
     for i in range(1, len(text)):
         await asyncio.sleep(delay)
         try:
