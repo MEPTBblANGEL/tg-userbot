@@ -2,7 +2,13 @@
 mkdir -p /data
 
 if [ -n "$SESSION_B64" ]; then
-    echo "$SESSION_B64" | base64 -d > /data/tg_userbot.session
+    python3 -c "
+import base64, zlib, os
+b64 = os.environ['SESSION_B64']
+data = zlib.decompress(base64.b64decode(b64))
+with open('/data/tg_userbot.session', 'wb') as f:
+    f.write(data)
+"
 fi
 
 if [ -f /app/tg_userbot.session ]; then
